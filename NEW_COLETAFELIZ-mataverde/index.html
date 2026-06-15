@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coleta Feliz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🚛 Coleta Feliz</h1>
+    <p>Veja quando o caminhão do lixo passará na sua rua!</p>
+  </header>
+
+  <section class="search-container" style="max-width: 500px; margin: 2rem auto; background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <h2>🔍 Consultar Dias por Rua/Setor</h2>
+    <div style="display: flex; gap: 0.5rem; position: relative;">
+      <!-- O atributo list="ruasMataVerde" liga o input à nossa lista de sugestões -->
+      <input type="text" id="buscarRua" list="ruasMataVerde" placeholder="Digite o nome da sua rua..." style="flex: 1; padding: 0.7rem; border-radius: 8px; border: 1px solid #ccc;" />
+      <datalist id="ruasMataVerde"></datalist>
+      <button id="btnBuscar" style="padding: 0.7rem; background-color: #28a745; color: white; font-weight: bold; border-radius: 8px; border: none; cursor: pointer;">Buscar</button>
+    </div>
+    <p id="resultadoBusca" style="margin-top: 1rem; font-weight: bold; color: #333;"></p>
+  </section>
+
+  <section class="calendar-container">
+    <h2>Calendário de Coleta - Junho 2026</h2>
+    <div class="calendar" id="calendar"></div>
+  </section>
+
+  <section class="form-container">
+    <h2>Receber alerta por e-mail</h2>
+    <form id="alertForm">
+      <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+      <input type="email" id="email" name="email" placeholder="Seu e-mail" required />
+      <input type="text" id="rua" name="rua" list="ruasMataVerde" placeholder="Sua Rua aqui" required />
+      <button type="submit">Cadastrar Alerta</button>
+    </form>
+    <p id="msg"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Coleta Feliz - Mata Verde MG</p>
+  </footer>
+
+  <script src="calendar.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
